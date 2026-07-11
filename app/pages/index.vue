@@ -9,6 +9,8 @@
     <TrayectoriaSection />
     <CasoEstudioSection />
     <ServiciosSection />
+    <ProcessSection />
+    <FaqSection />
     <OrigenSection />
     <UsesSection />
     <ContactSection />

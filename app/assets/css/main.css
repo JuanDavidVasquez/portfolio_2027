@@ -81,6 +81,25 @@ a:hover { color: var(--color-accent); }
   50%       { opacity: 0.6; }
 }
 
+/* ---------- Page transitions (View Transitions API) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+::view-transition-old(root) {
+  animation-name: jv-page-out;
+}
+::view-transition-new(root) {
+  animation-name: jv-page-in;
+}
+@keyframes jv-page-out {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes jv-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

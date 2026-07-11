@@ -11,22 +11,12 @@
         <button :class="{ on: locale === 'en' }" @click="setLocale('en')">EN</button>
       </div>
 
-      <button class="jv-cv">
+      <a class="jv-cv" href="/cv-juan-vasquez.pdf" download>
         {{ t('nav.cv') }}
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path d="M6 1v8m0 0L3 6.5m3 2.5l3-2.5M2 10.5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </button>
-
-      <button class="jv-ib jv-theme" aria-label="theme" @click="dark = !dark">
-        <svg v-if="dark" width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M11.5 9.5A4 4 0 0 1 6.5 4.5a4.5 4.5 0 1 0 5 5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <svg v-else width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/>
-          <path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.2 3.2l1.5 1.5M11.3 11.3l1.5 1.5M3.2 12.8l1.5-1.5M11.3 4.7l1.5-1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-      </button>
+      </a>
 
       <button
         class="jv-ib jv-ham"
@@ -36,6 +26,10 @@
       >
         <span /><span /><span />
       </button>
+    </div>
+
+    <div class="jv-progress">
+      <div class="jv-progress__fill" :style="{ width: scrollProgress * 100 + '%' }" />
     </div>
   </nav>
 
@@ -66,7 +60,7 @@
 const { locale, setLocale, t } = useLocale()
 
 const menuOpen = ref(false)
-const dark = ref(true)
+const scrollProgress = ref(0)
 
 const menuItems = [
   { id: 'inicio',      labelKey: 'menu.home' },
@@ -77,6 +71,8 @@ const menuItems = [
   { id: 'trayectoria', labelKey: 'menu.trayectoria' },
   { id: 'caso-estudio',labelKey: 'menu.caso' },
   { id: 'servicios',   labelKey: 'menu.servicios' },
+  { id: 'proceso',     labelKey: 'menu.proceso' },
+  { id: 'faq',         labelKey: 'menu.faq' },
   { id: 'origen',      labelKey: 'menu.origen' },
   { id: 'uses',        labelKey: 'menu.uses' },
   { id: 'contacto',    labelKey: 'menu.contact' },
@@ -86,6 +82,20 @@ watch(menuOpen, (open) => {
   if (import.meta.client) {
     document.body.style.overflow = open ? 'hidden' : ''
   }
+})
+
+function onScroll() {
+  const doc = document.documentElement
+  const max = doc.scrollHeight - doc.clientHeight
+  scrollProgress.value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
 })
 </script>
 
@@ -171,6 +181,7 @@ watch(menuOpen, (open) => {
   font-size: 13px;
   font-weight: 500;
   color: #F8FAFC;
+  text-decoration: none;
   background: transparent;
   border: 1px solid rgba(148,163,184,.25);
   padding: 7px 14px;
@@ -207,9 +218,18 @@ watch(menuOpen, (open) => {
 }
 .jv-ib:active { transform: scale(.94); }
 
-/* Theme icon rotation */
-.jv-theme svg { transition: transform .5s cubic-bezier(.3,.7,.3,1); }
-.jv-theme:hover svg { transform: rotate(25deg); }
+/* Scroll progress bar */
+.jv-progress {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: transparent;
+}
+.jv-progress__fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+  transition: width .1s linear;
+}
 
 /* Hamburger */
 .jv-ham { position: relative; }
@@ -330,7 +350,6 @@ watch(menuOpen, (open) => {
 @media (max-width: 768px) {
   .jv-nav { padding: 16px 20px; }
   .jv-lang:not(.jv-lang--menu),
-  .jv-cv,
-  .jv-theme { display: none; }
+  .jv-cv { display: none; }
 }
 </style>

@@ -94,7 +94,7 @@
 
                 <div class="project-card__footer">
                   <div class="project-card__tags">
-                    <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+                    <span v-for="tag in projectTags(project)" :key="tag" class="tag">{{ tag }}</span>
                   </div>
                   <div class="project-card__actions">
                     <span class="project-card__stat">{{ project.stats }}</span>
@@ -169,6 +169,14 @@ const filteredProjects = computed(() =>
 
 function countByYear(year: number) {
   return allProjects.filter(p => p.year === year).length
+}
+
+/* Derive scannable tag badges from the project's tech stack (no `tags` field on the data model) */
+function projectTags(project: (typeof allProjects)[number]) {
+  return Object.values(project.tech)
+    .filter((v): v is string[] => Array.isArray(v))
+    .flat()
+    .slice(0, 4)
 }
 
 /* Years with > 3 projects get 2 scroll slots so the carousel scrolls before advancing year */

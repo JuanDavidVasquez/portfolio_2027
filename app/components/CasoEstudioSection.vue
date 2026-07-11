@@ -27,7 +27,7 @@
             </ul>
           </div>
 
-          <NuxtLink :to="`/projects/${project?.slug}`" class="caso__cta">
+          <NuxtLink ref="ctaRef" :to="`/projects/${project?.slug}`" class="caso__cta">
             {{ t('caso.viewProject') }}
           </NuxtLink>
         </div>
@@ -81,6 +81,10 @@ import { projects } from '~/data/projects'
 const { t, locale } = useLocale()
 
 const project = projects.find(p => p.slug === 'one-lesson-per-day')
+
+const ctaRef = useTemplateRef<{ $el: HTMLElement }>('ctaRef')
+const ctaEl  = computed(() => ctaRef.value?.$el ?? null)
+useMagneticHover(ctaEl)
 
 const diagram = `  Cliente  →  [API Gateway]  →  Servicio Adopciones
                    ↓         →  Servicio Historial

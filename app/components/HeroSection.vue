@@ -18,8 +18,8 @@
       <p ref="taglineEl" class="hero__tagline">&gt; {{ t('hero.tagline') }}</p>
 
       <div ref="ctasEl" class="hero__ctas">
-        <a href="#proyectos" class="btn btn--primary">{{ t('hero.cta1') }} →</a>
-        <a href="#contacto" class="btn btn--secondary">{{ t('hero.cta2') }}</a>
+        <a ref="ctaPrimaryEl" href="#proyectos" class="btn btn--primary">{{ t('hero.cta1') }} →</a>
+        <a ref="ctaSecondaryEl" href="#contacto" class="btn btn--secondary">{{ t('hero.cta2') }}</a>
       </div>
     </div>
 
@@ -43,6 +43,10 @@ const nameEl       = useTemplateRef<HTMLElement>('nameEl')
 const taglineEl    = useTemplateRef<HTMLElement>('taglineEl')
 const ctasEl       = useTemplateRef<HTMLElement>('ctasEl')
 const scrollHintEl = useTemplateRef<HTMLElement>('scrollHintEl')
+const ctaPrimaryEl   = useTemplateRef<HTMLElement>('ctaPrimaryEl')
+const ctaSecondaryEl = useTemplateRef<HTMLElement>('ctaSecondaryEl')
+useMagneticHover(ctaPrimaryEl)
+useMagneticHover(ctaSecondaryEl)
 
 let _raf = 0
 let _resizeFn = () => {}

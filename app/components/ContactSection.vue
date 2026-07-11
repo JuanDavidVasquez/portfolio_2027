@@ -78,7 +78,7 @@
             <Transition name="fade">
               <span v-if="sent" class="contact__sent">✓ {{ t('contact.sent') }}</span>
             </Transition>
-            <button type="submit" class="btn btn--primary">{{ t('contact.submit') }} →</button>
+            <button ref="submitEl" type="submit" class="btn btn--primary">{{ t('contact.submit') }} →</button>
           </div>
         </form>
       </div>
@@ -92,6 +92,9 @@ const { t } = useLocale()
 const form    = reactive({ name: '', email: '', message: '' })
 const errors  = reactive<Record<string, string>>({})
 const sent    = ref(false)
+
+const submitEl = useTemplateRef<HTMLElement>('submitEl')
+useMagneticHover(submitEl)
 
 function validateField(field: 'name' | 'email' | 'message') {
   if (field === 'name') {
