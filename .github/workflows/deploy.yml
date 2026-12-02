@@ -22,19 +22,24 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
       - name: Generate static site
-        run: npx nuxt generate
         env:
           NUXT_APP_BASE_URL: /portfolio_2027/
+        run: npx nuxt generate
 
-      - name: Copy index.html as 404 fallback (SPA routing)
-        run: cp .output/public/index.html .output/public/404.html 2>/dev/null || true
+      - name: Create SPA fallback files
+        run: |
+          FILE=".output/public/200.html"
+          # Create index.html (GitHub Pages root) and 404.html (SPA routing fallback)
+          cp "$FILE" .output/public/index.html
+          cp "$FILE" .output/public/404.html
+          touch .output/public/.nojekyll
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

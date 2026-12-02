@@ -46,7 +46,17 @@ a:hover { color: var(--color-accent); }
   color: #F8FAFC;
 }
 
+/* ---------- CSS Houdini: card sweep border ---------- */
+@property --ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 /* ---------- Keyframes ---------- */
+@keyframes jv-spin {
+  to { --ang: 360deg; }
+}
 @keyframes pFadeUp {
   to { opacity: 1; transform: translateY(0); }
 }
@@ -69,6 +79,25 @@ a:hover { color: var(--color-accent); }
 @keyframes jv-pulse {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.6; }
+}
+
+/* ---------- Page transitions (View Transitions API) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+::view-transition-old(root) {
+  animation-name: jv-page-out;
+}
+::view-transition-new(root) {
+  animation-name: jv-page-in;
+}
+@keyframes jv-page-out {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes jv-page-in {
+  from { opacity: 0; transform: translateY(10px); }
 }
 
 /* ---------- Reduced motion ---------- */
